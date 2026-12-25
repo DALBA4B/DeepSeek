@@ -189,3 +189,15 @@ async def test_classify_keyword_attack_overrides_llm_situation(monkeypatch):
 
     assert result.situation == "defend"
     assert result.grade >= 2
+
+
+# ── endpoint URL building ────────────────────────────────────────────────
+
+def test_chat_completions_url_adds_v1_when_missing():
+    analyzer = ConversationAnalyzer(api_key="x", base_url="https://api.deepseek.com/")
+    assert analyzer._chat_completions_url() == "https://api.deepseek.com/v1/chat/completions"
+
+
+def test_chat_completions_url_keeps_existing_v1():
+    analyzer = ConversationAnalyzer(api_key="x", base_url="https://api.tokenrouter.com/v1")
+    assert analyzer._chat_completions_url() == "https://api.tokenrouter.com/v1/chat/completions"

@@ -245,6 +245,19 @@ class ConversationAnalyzer:
             reply_line=reply_line,
         )
 
+    def _chat_completions_url(self) -> str:
+        """
+        Build the chat completions endpoint from a base URL.
+
+        DeepSeek uses ``https://api.deepseek.com`` (no ``/v1``), while
+        OpenAI-compatible routers such as TokenRouter expose
+        ``https://api.tokenrouter.com/v1``. Accept both without doubling
+        the version segment.
+        """
+        if self.base_url.endswith("/v1"):
+            return f"{self.base_url}/chat/completions"
+        return f"{self.base_url}/v1/chat/completions"
+
     # ------------------------------------------------------------------ #
     # Internal: LLM call (async, single request)
     # ------------------------------------------------------------------ #
@@ -253,7 +266,7 @@ class ConversationAnalyzer:
         Fire a single chat completion request to DeepSeek.
         Returns the raw assistant message text.
         """
-        url = f"{self.base_url}/v1/chat/completions"
+        url = self._chat_completions_url()
         headers = {
             "Authorization": f"Bearer {self.api_key}",
             "Content-Type": "application/json",
