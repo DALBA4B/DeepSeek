@@ -240,6 +240,7 @@ class Brain:
             temperature=0.3,
             max_attempts=config.classifier_max_attempts,
             retry_base_delay=config.classifier_retry_base_delay,
+            timeout=config.classifier_timeout,
         )
 
         try:

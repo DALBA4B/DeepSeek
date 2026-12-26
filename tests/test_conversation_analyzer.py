@@ -201,3 +201,8 @@ def test_chat_completions_url_adds_v1_when_missing():
 def test_chat_completions_url_keeps_existing_v1():
     analyzer = ConversationAnalyzer(api_key="x", base_url="https://api.tokenrouter.com/v1")
     assert analyzer._chat_completions_url() == "https://api.tokenrouter.com/v1/chat/completions"
+
+
+def test_classifier_timeout_is_configurable():
+    analyzer = ConversationAnalyzer(api_key="x", timeout=45.0)
+    assert analyzer.timeout == 45.0

@@ -145,11 +145,13 @@ class ConversationAnalyzer:
         temperature: float = 0.3,
         max_attempts: int = 2,
         retry_base_delay: float = 0.4,
+        timeout: float = 8.0,
     ) -> None:
         self.api_key = api_key
         self.base_url = base_url.rstrip("/")
         self.model = model
         self.temperature = temperature
+        self.timeout = timeout
         # Hot path: this classifier fires on every incoming message, so keep
         # the retry budget small — one retry catches a transient blip
         # without piling up multi-second delays on every message.
@@ -285,7 +287,7 @@ class ConversationAnalyzer:
                 url,
                 json=payload,
                 headers=headers,
-                timeout=aiohttp.ClientTimeout(total=8.0),
+                timeout=aiohttp.ClientTimeout(total=self.timeout),
             ) as resp:
                 text = await resp.text()
                 if resp.status >= 400:

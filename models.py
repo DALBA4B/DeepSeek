@@ -164,6 +164,7 @@ class BotConfig:
     deepseek_max_attempts: int = 3          # main answer generation
     deepseek_retry_base_delay: float = 0.5
     classifier_model: str = "deepseek-v4-flash"  # fast model, runs on every message
+    classifier_timeout: float = 8.0         # per-attempt HTTP timeout
     classifier_max_attempts: int = 2        # fast classifier (every message)
     classifier_retry_base_delay: float = 0.4
 
